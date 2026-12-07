@@ -1,7 +1,7 @@
 Student name / student ID: Kamalov Amir / s23069241
 RUN_ID: KAMALOV_AMIR-RUN01
 Git repository: https://github.com/MvxaK/university_campus_wallet.git
-Final commit hash: 6d3a96306c5db1dc24b63b558e97c3eb55114aaf
+Final commit hash: 6a2e46c0a7e0367272034c18c7c63ef436dcc773
 Endterm tag: endterm-pre-defense
 Host machine (OS, CPU, RAM): Windows 11 Pro, 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz, 16 GB
 Docker / Docker Compose version: Docker version 29.9.3, build 5457199
