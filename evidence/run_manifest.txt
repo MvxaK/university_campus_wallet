@@ -1,0 +1,32 @@
+Student name / student ID: Kamalov Amir / s23069241
+RUN_ID: KAMALOV_AMIR-RUN01
+Git repository: https://github.com/MvxaK/university_campus_wallet.git
+Final commit hash: 6d3a96306c5db1dc24b63b558e97c3eb55114aaf
+Endterm tag: endterm-pre-defense
+Host machine (OS, CPU, RAM): Windows 11 Pro, 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz, 16 GB
+Docker / Docker Compose version: Docker version 29.9.3, build 5457199
+MinIO endpoint: http://localhost:9000
+S3 bucket name: campus-wallet-kamalov-amir-run01
+Test start/end time with timezone: 2026-12-07 18:04:03 Asia/Almaty (UTC+05:00)
+
+Integration test result: 
+1 passed, 2 warnings in 3.96s (endterm file upload)
+
+Worker-recovery test result: N/A
+DB-node failure test result: N/A
+Load-test result summary: N/A
+
+Known limitations: 
+- Single-node deployment only: no high availability or fault tolerance if the host machine, DB container or MinIO container fails.
+- No atomic two-phase commit between MinIO and YugabyteDB (compensated on upload by deleting the S3 object if the DB insert fails; unbacked files remain `PENDING` until worker recovery).
+- Docker named volumes (`yb1-data`–`yb3-data`) initialize with `root` ownership when `/home/yugabyte/yb_data` is mounted, requiring startup `chown -R yugabyte` and `runuser` privilege drop in `docker-compose.yml` before launching `yugabyted`.
+
+Local deployment record: N/A
+Docker Compose project name: campus-wallet-backup
+
+Deployment smoke-test results (health, transfer, restore):
+- health: {"status":"ok","run_id":"KAMALOV_AMIR-RUN01"}
+- restore: {"file_id":"c90ca9be-14b8-48d1-8439-bbf75a4e2110","status":"RESTORED","restored_key":"restored/KAMALOV_AMIR-RUN01/c90ca9be-14b8-48d1-8439-bbf75a4e2110/sample.txt","sha256":"2280dd2b946f7cc99453096bef5ffc1fbe49d2967140ce3bb26fca97433a6a01"}
+- transfer: N/A
+
+Redeploy result (data survived the restart): N/A
